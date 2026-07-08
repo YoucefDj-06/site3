@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RENOV-TECH SURFACE — Rénovation ferroviaire de précision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --carbon:#0a0d12;
+    --steel-900:#11161d;
+    --steel-800:#1a212b;
+    --line:#26303c;
+    --line-soft:#1d2530;
+    --metal:#8b96a5;
+    --metal-dim:#5c6673;
+    --white:#eaf0f6;
+    --blue:#2f6dff;
+    --blue-bright:#5b8cff;
+    --blue-deep:#0f2c7a;
+    --weld:#ff6a2b;
+    --weld-dim:#c94f1e;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--carbon);
+    color:var(--white);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.98;
+  }
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--blue);color:var(--carbon);}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:22px 0;
+    transition:background .35s ease, padding .35s ease, border-color .35s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    background:rgba(10,13,18,0.88);
+    backdrop-filter:blur(10px);
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-mark{
+    width:34px;height:34px;border-radius:50%;
+    border:2px solid var(--blue);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+    flex-shrink:0;
+  }
+  .logo-mark::after{
+    content:'';position:absolute;width:2px;height:14px;background:var(--weld);
+    bottom:-6px;left:50%;transform:translateX(-50%);
+    box-shadow:0 0 8px 1px var(--weld);
+  }
+  .logo-mark svg{width:16px;height:16px;}
+  .logo-text{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:19px;letter-spacing:0.02em;}
+  .logo-text span{color:var(--blue-bright);}
+  .logo-sub{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.18em;color:var(--metal-dim);margin-top:-2px;}
+  .nav-links{display:flex;gap:36px;font-size:13px;letter-spacing:0.04em;text-transform:uppercase;font-weight:500;color:var(--metal);}
+  .nav-links a{transition:color .2s ease;position:relative;}
+  .nav-links a:hover{color:var(--white);}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:0.05em;
+    padding:10px 20px;
+    border:1px solid var(--blue);
+    color:var(--blue-bright);
+    transition:all .2s ease;
+    white-space:nowrap;
+  }
+  .nav-cta:hover{background:var(--blue);color:var(--carbon);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;}
+  .burger span{width:24px;height:2px;background:var(--white);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:120px;
+    padding-bottom:60px;
+    background:
+      radial-gradient(ellipse 900px 500px at 78% 18%, rgba(47,109,255,0.14), transparent 60%),
+      var(--carbon);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;inset:0;
+    background-image:linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:linear-gradient(to bottom, black, transparent 75%);
+    opacity:0.5;
+  }
+  .hero-grid{
+    position:relative;z-index:2;
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+    width:100%;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;letter-spacing:0.14em;color:var(--blue-bright);
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:8px;height:8px;background:var(--weld);border-radius:50%;box-shadow:0 0 10px 2px var(--weld);flex-shrink:0;animation:pulse 1.8s infinite ease-in-out;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .hero h1{font-size:clamp(38px,5.6vw,68px);margin-bottom:22px;color:var(--white);}
+  .hero h1 em{font-style:normal;color:var(--blue-bright);}
+  .hero p.lead{font-size:17px;color:var(--metal);max-width:480px;margin-bottom:34px;}
+  .cta-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    padding:15px 28px;font-size:13.5px;font-weight:600;letter-spacing:0.03em;text-transform:uppercase;
+    display:inline-flex;align-items:center;gap:10px;transition:all .2s ease;cursor:pointer;border:none;font-family:'Inter',sans-serif;
+  }
+  .btn-primary{background:var(--blue);color:var(--carbon);}
+  .btn-primary:hover{background:var(--blue-bright);transform:translateY(-1px);}
+  .btn-outline{border:1px solid var(--metal-dim);color:var(--white);}
+  .btn-outline:hover{border-color:var(--white);}
+
+  /* signature diagnostic animation */
+  .rail-scene{
+    position:relative;
+    background:var(--steel-900);
+    border:1px solid var(--line);
+    padding:28px;
+  }
+  .rail-scene .hud-top{
+    display:flex;justify-content:space-between;align-items:center;
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--metal-dim);
+    letter-spacing:0.08em;margin-bottom:18px;text-transform:uppercase;
+    border-bottom:1px solid var(--line);padding-bottom:14px;
+  }
+  .hud-top .status{color:var(--blue-bright);}
+  .hud-top .status::before{content:'● ';}
+  svg.rail-svg{width:100%;height:auto;display:block;}
+  .hud-bottom{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+    margin-top:18px;padding-top:18px;border-top:1px solid var(--line);
+  }
+  .hud-metric{font-family:'JetBrains Mono',monospace;}
+  .hud-metric .label{font-size:9.5px;color:var(--metal-dim);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px;}
+  .hud-metric .val{font-size:17px;color:var(--white);font-weight:600;}
+  .hud-metric .val.blue{color:var(--blue-bright);}
+  .hud-metric .val.weld{color:var(--weld);}
+
+  /* crack path draws in, weld path draws over it */
+  .crack-path{stroke-dasharray:140;stroke-dashoffset:140;animation:drawCrack 6s ease-in-out infinite;}
+  .weld-path{stroke-dasharray:140;stroke-dashoffset:140;animation:drawWeld 6s ease-in-out infinite;}
+  .scan-beam{animation:scanMove 6s ease-in-out infinite;}
+  .spark{opacity:0;animation:sparkFlash 6s ease-in-out infinite;}
+  @keyframes drawCrack{
+    0%{stroke-dashoffset:140;opacity:1;}
+    18%{stroke-dashoffset:0;opacity:1;}
+    46%{stroke-dashoffset:0;opacity:1;}
+    62%{opacity:0;}
+    100%{opacity:0;stroke-dashoffset:0;}
+  }
+  @keyframes drawWeld{
+    0%,50%{stroke-dashoffset:140;opacity:0;}
+    54%{opacity:1;}
+    80%{stroke-dashoffset:0;opacity:1;}
+    100%{stroke-dashoffset:0;opacity:1;}
+  }
+  @keyframes scanMove{
+    0%{transform:translateX(0);opacity:0;}
+    8%{opacity:1;}
+    45%{transform:translateX(420px);opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:0;transform:translateX(0);}
+  }
+  @keyframes sparkFlash{
+    0%,55%{opacity:0;}
+    58%,78%{opacity:1;}
+    82%,100%{opacity:0;}
+  }
+
+  section{padding:120px 0;position:relative;}
+  .section-head{max-width:640px;margin-bottom:64px;}
+  .section-eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blue-bright);
+    letter-spacing:0.14em;margin-bottom:14px;display:block;text-transform:uppercase;
+  }
+  .section-head h2{font-size:clamp(30px,3.8vw,46px);color:var(--white);margin-bottom:14px;}
+  .section-head p{color:var(--metal);font-size:16px;max-width:560px;}
+
+  /* ---------- SPEC STRIP ---------- */
+  .spec-strip{
+    background:var(--steel-900);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:0;
+  }
+  .spec-strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);}
+  .spec-item{
+    padding:36px 28px;border-right:1px solid var(--line);
+  }
+  .spec-item:last-child{border-right:none;}
+  .spec-item .num{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:34px;color:var(--blue-bright);}
+  .spec-item .cap{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--metal);letter-spacing:0.06em;margin-top:6px;text-transform:uppercase;}
+
+  /* ---------- SOLUTIONS ---------- */
+  .solutions-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .sol-card{background:var(--carbon);padding:40px 32px;transition:background .25s ease;}
+  .sol-card:hover{background:var(--steel-900);}
+  .sol-icon{width:44px;height:44px;color:var(--blue-bright);margin-bottom:26px;}
+  .sol-card h3{font-family:'Inter',sans-serif;text-transform:none;font-weight:700;font-size:19px;letter-spacing:0;color:var(--white);margin-bottom:12px;}
+  .sol-card p{color:var(--metal);font-size:14.5px;margin-bottom:18px;}
+  .sol-list{list-style:none;font-size:13.5px;color:var(--metal);}
+  .sol-list li{padding-left:16px;position:relative;margin-bottom:8px;}
+  .sol-list li::before{content:'—';position:absolute;left:0;color:var(--metal-dim);}
+
+  /* ---------- TECH ---------- */
+  .tech-section{background:var(--steel-900);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .tech-card{
+    background:var(--carbon);border:1px solid var(--line);padding:34px 28px;
+    position:relative;overflow:hidden;
+  }
+  .tech-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--blue),transparent);
+  }
+  .tech-tag{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--metal-dim);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:16px;}
+  .tech-card h3{font-family:'Inter',sans-serif;text-transform:none;font-weight:700;font-size:18px;color:var(--white);margin-bottom:10px;letter-spacing:0;}
+  .tech-card p{color:var(--metal);font-size:14px;}
+
+  /* ---------- PROCESS TIMELINE ---------- */
+  .timeline{position:relative;padding-left:0;}
+  .tl-item{
+    display:grid;grid-template-columns:90px 1fr;gap:28px;
+    padding:30px 0;border-top:1px solid var(--line);
+    position:relative;
+  }
+  .tl-item:last-child{border-bottom:1px solid var(--line);}
+  .tl-num{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:38px;color:var(--line);transition:color .3s ease;}
+  .tl-item:hover .tl-num{color:var(--blue);}
+  .tl-body h3{font-family:'Inter',sans-serif;text-transform:none;letter-spacing:0;font-size:17px;font-weight:700;color:var(--white);margin-bottom:8px;}
+  .tl-body p{color:var(--metal);font-size:14.5px;max-width:640px;}
+  .tl-meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--weld);margin-top:8px;display:inline-block;}
+
+  /* ---------- PARTNERS ---------- */
+  .partners-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .partners-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;padding:44px 0;}
+  .partner-name{font-family:'Big Shoulders Display',sans-serif;font-weight:700;font-size:22px;color:var(--metal-dim);letter-spacing:0.03em;transition:color .2s ease;}
+  .partner-name:hover{color:var(--white);}
+
+  /* ---------- TEAM ---------- */
+  .org{display:flex;flex-direction:column;align-items:center;}
+  .org-node{
+    background:var(--steel-900);border:1px solid var(--line);padding:16px 26px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.04em;
+    text-align:center;text-transform:uppercase;color:var(--white);
+  }
+  .org-node.lead{border-color:var(--blue);color:var(--blue-bright);}
+  .org-connector{width:1px;height:36px;background:var(--line);}
+  .org-branches{display:flex;gap:80px;margin-top:0;position:relative;}
+  .org-branches::before{
+    content:'';position:absolute;top:-36px;left:50%;transform:translateX(-50%);
+    width:calc(100% - 0px);height:1px;background:var(--line);
+  }
+  .org-team{display:flex;flex-direction:column;align-items:center;}
+  .org-crew{display:flex;gap:12px;margin-top:16px;}
+  .org-crew .org-node{font-size:11px;padding:12px 16px;color:var(--metal);}
+
+  /* ---------- CONTACT ---------- */
+  .contact-section{
+    background:
+      radial-gradient(ellipse 700px 400px at 20% 0%, rgba(47,109,255,0.12), transparent 60%),
+      var(--steel-900);
+    border-top:1px solid var(--line);
+  }
+  .contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:64px;align-items:start;}
+  .contact-form{display:flex;flex-direction:column;gap:18px;}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .field label{
+    font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--metal-dim);
+    letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:8px;
+  }
+  .field select,.field input,.field textarea{
+    width:100%;background:var(--carbon);border:1px solid var(--line);
+    color:var(--white);padding:13px 14px;font-family:'Inter',sans-serif;font-size:14px;
+  }
+  .field select:focus,.field input:focus,.field textarea:focus{outline:none;border-color:var(--blue);}
+  .field textarea{resize:vertical;min-height:90px;}
+  .urgency-toggle{display:flex;gap:10px;}
+  .urgency-opt{
+    flex:1;text-align:center;padding:12px;border:1px solid var(--line);
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.05em;
+    text-transform:uppercase;cursor:pointer;color:var(--metal);transition:all .2s ease;
+  }
+  .urgency-opt.active{border-color:var(--weld);color:var(--weld);}
+  .contact-info h3{font-family:'Inter',sans-serif;text-transform:none;letter-spacing:0;font-size:20px;margin-bottom:16px;color:var(--white);}
+  .contact-info p{color:var(--metal);font-size:15px;margin-bottom:28px;max-width:420px;}
+  .info-line{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;font-size:14px;color:var(--metal);}
+  .info-line b{color:var(--white);display:block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:3px;}
+  .compliance-badge{
+    display:inline-flex;align-items:center;gap:8px;margin-top:8px;
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blue-bright);
+    border:1px solid var(--blue-deep);padding:8px 14px;
+  }
+
+  footer{padding:44px 0;border-top:1px solid var(--line);}
+  .footer-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+  .footer-row .mono{font-size:11.5px;color:var(--metal-dim);letter-spacing:0.04em;}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (max-width:880px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .spec-strip .wrap{grid-template-columns:repeat(2,1fr);}
+    .spec-item:nth-child(2){border-right:none;}
+    .spec-item{border-bottom:1px solid var(--line);}
+    .solutions-grid{grid-template-columns:1fr;}
+    .tech-grid{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .org-branches{flex-direction:column;gap:24px;}
+    .org-branches::before{display:none;}
+    section{padding:80px 0;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#5b8cff" stroke-width="2"><path d="M4 12h16M4 6h16M4 18h16"/></svg>
+        </div>
+        <div>
+          <div class="logo-text">RENOV-TECH <span>SURFACE</span></div>
+          <div class="logo-sub">RAIL &amp; TRAMWAY ENGINEERING</div>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="#expertise">Expertise</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#technologie">Technologie</a>
+        <a href="#procede">Procédé</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a href="#contact" class="nav-cta">Demande d'expertise →</a>
+      <div class="burger" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')"><span></span><span></span><span></span></div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">SYSTÈME EN LIGNE — INTERVENTION FERROVIAIRE</div>
+      <h1>Rénover. Renforcer. <em>Prolonger</em> la durée de vie des infrastructures ferroviaires.</h1>
+      <p class="lead">EURL RENOV-TECH SURFACE répare et recharge les rails et appareils de voie par soudage de précision — une alternative technique au remplacement complet, conforme aux exigences SETRAM.</p>
+      <div class="cta-row">
+        <a href="#solutions" class="btn btn-primary">Découvrir nos solutions</a>
+        <a href="#contact" class="btn btn-outline">Demander une expertise</a>
+      </div>
+    </div>
+
+    <div class="rail-scene">
+      <div class="hud-top">
+        <span>VISION LASER 2D/3D — ANALYSE DE PROFIL</span>
+        <span class="status">SCAN ACTIF</span>
+      </div>
+      <svg class="rail-svg" viewBox="0 0 460 160" xmlns="http://www.w3.org/2000/svg">
+        <!-- rail head profile -->
+        <path d="M10 120 Q 230 90 450 120" stroke="#3a4552" stroke-width="3" fill="none"/>
+        <path d="M10 130 Q 230 100 450 130" stroke="#232b36" stroke-width="1" fill="none"/>
+        <!-- crack -->
+        <path class="crack-path" d="M210 100 L 218 112 L 208 122 L 222 135 L 212 143" stroke="#ff6a2b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- weld fill over crack -->
+        <path class="weld-path" d="M210 100 L 218 112 L 208 122 L 222 135 L 212 143" stroke="#5b8cff" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- scan beam -->
+        <g class="scan-beam">
+          <line x1="20" y1="70" x2="20" y2="150" stroke="#5b8cff" stroke-width="2" opacity="0.9"/>
+          <rect x="10" y="60" width="20" height="8" fill="#5b8cff" opacity="0.5"/>
+        </g>
+        <!-- weld spark -->
+        <g class="spark" transform="translate(214,120)">
+          <circle r="14" fill="#ff6a2b" opacity="0.25"/>
+          <circle r="5" fill="#ffb37a"/>
+        </g>
+      </svg>
+      <div class="hud-bottom">
+        <div class="hud-metric">
+          <div class="label">Préchauffage</div>
+          <div class="val weld">75–100°C</div>
+        </div>
+        <div class="hud-metric">
+          <div class="label">Interpass max</div>
+          <div class="val blue">≤ 200°C</div>
+        </div>
+        <div class="hud-metric">
+          <div class="label">Procédé</div>
+          <div class="val">MIG-MAG / CMT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="spec-strip">
+  <div class="wrap">
+    <div class="spec-item reveal">
+      <div class="num">24</div>
+      <div class="cap">Mois de garantie officielle</div>
+    </div>
+    <div class="spec-item reveal">
+      <div class="num">2</div>
+      <div class="cap">Équipes autonomes sur site</div>
+    </div>
+    <div class="spec-item reveal">
+      <div class="num">3</div>
+      <div class="cap">Unités CNC synchronisées</div>
+    </div>
+    <div class="spec-item reveal">
+      <div class="num">0</div>
+      <div class="cap">Refroidissement forcé toléré</div>
+    </div>
+  </div>
+</div>
+
+<section id="expertise">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">01 — Positionnement</span>
+      <h2>Un acteur technique spécialisé, pas un simple sous-traitant.</h2>
+      <p>Nous intervenons sur les opérations à forte valeur ajoutée : traitement des défauts critiques, rechargement des rails et appareils de voie, maintenance ciblée pour prolonger la durée de vie des composants — en environnement urbain, souvent de nuit, dans le respect des standards de sécurité ferroviaire.</p>
+    </div>
+  </div>
+</section>
+
+<section id="solutions">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">02 — Nos interventions</span>
+      <h2>Trois domaines d'intervention.</h2>
+      <p>Chaque intervention combine exécution terrain et ingénierie appliquée, avec un objectif constant : éviter le remplacement complet.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="solutions-grid reveal">
+      <div class="sol-card">
+        <svg class="sol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <h3>Rechargement MIG-MAG / CMT</h3>
+        <p>Reconstruction du métal par soudage à apport thermique maîtrisé, du nettoyage jusqu'au refroidissement naturel.</p>
+        <ul class="sol-list">
+          <li>Préchauffage contrôlé 75–100°C</li>
+          <li>Couche tampon inox ER307/309</li>
+          <li>Hardfacing sur mesure du rail</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <svg class="sol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="10" width="18" height="4" rx="1"/><path d="M6 10V6a2 2 0 012-2h8a2 2 0 012 2v4M6 14v4a2 2 0 002 2h8a2 2 0 002-2v-4"/></svg>
+        <h3>Meulage des rails à gorge</h3>
+        <p>Meulage correctif et préventif pour restaurer le profil fonctionnel et limiter l'usure prématurée.</p>
+        <ul class="sol-list">
+          <li>Élimination des criques superficielles</li>
+          <li>Maintien du profil roue/rail optimal</li>
+          <li>Réduction des nuisances vibratoires</li>
+        </ul>
+      </div>
+      <div class="sol-card">
+        <svg class="sol-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l8 8-8 8M12 12h8"/></svg>
+        <h3>Appareils de voie (ADV)</h3>
+        <p>Intervention sur les lames d'aiguilles, organe de sécurité majeur, et remise en conformité géométrique.</p>
+        <ul class="sol-list">
+          <li>Rechargement en pointe de lame</li>
+          <li>Réparation fissures et cassures</li>
+          <li>Ajustement du jeu critique</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="technologie" class="tech-section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">03 — Technologie</span>
+      <h2>Une installation mobile pilotée par commande numérique.</h2>
+      <p>Trois unités synchronisées assurent une intervention standardisée, répétable et indépendante du facteur humain — adaptée aux chantiers de grande envergure.</p>
+    </div>
+    <div class="tech-grid reveal">
+      <div class="tech-card">
+        <div class="tech-tag">Unité 01</div>
+        <h3>Vision laser 2D/3D</h3>
+        <p>Détection fine, continue et en temps réel des zones d'usure et des défauts géométriques du rail.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-tag">Unité 02</div>
+        <h3>Fraise CNC à trois têtes</h3>
+        <p>Usinage de haute précision garantissant un meulage uniforme et un enlèvement de matière contrôlé.</p>
+      </div>
+      <div class="tech-card">
+        <div class="tech-tag">Unité 03</div>
+        <h3>Torche CMT automatisée</h3>
+        <p>Rechargement homogène et durable, avec un apport thermique réduit et parfaitement maîtrisé.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="procede">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">04 — Procédé de rechargement</span>
+      <h2>Six étapes, un ordre non négociable.</h2>
+      <p>Chaque paramètre — température, matériau d'apport, refroidissement — est validé conformément aux DMOS/QMOS avant passage à l'étape suivante.</p>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-num">01</div>
+        <div class="tl-body">
+          <h3>Préparation et nettoyage</h3>
+          <p>Meulage intégral des zones fissurées jusqu'à un matériau sain, puis élimination complète des contaminants (graisses, huiles, oxydes, rouille).</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">02</div>
+        <div class="tl-body">
+          <h3>Préchauffage du rail</h3>
+          <p>Préchauffage contrôlé pour réduire les gradients thermiques et limiter les risques de fissuration à froid.</p>
+          <span class="tl-meta">75°C — 100°C</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">03</div>
+        <div class="tl-body">
+          <h3>Couche tampon (buffer)</h3>
+          <p>Sous-couche en fil inox austénitique ER307 ou ER309, pour absorber les chocs et favoriser l'adhérence.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">04</div>
+        <div class="tl-body">
+          <h3>Rechargement dur (hardfacing)</h3>
+          <p>Dépôt des dernières couches avec un fil adapté à la nuance du rail, procédé MIG-MAG / CMT.</p>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">05</div>
+        <div class="tl-body">
+          <h3>Contrôle interpass</h3>
+          <p>Température strictement maîtrisée pour préserver la dureté de la zone affectée thermiquement.</p>
+          <span class="tl-meta">≤ 200°C</span>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-num">06</div>
+        <div class="tl-body">
+          <h3>Refroidissement naturel</h3>
+          <p>Refroidissement progressif à l'air libre. Tout refroidissement forcé est formellement exclu.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="partners-strip">
+  <div class="wrap">
+    <div class="partners-row reveal">
+      <span class="partner-name">VOESTALPINE</span>
+      <span class="partner-name">CERDI</span>
+      <span class="partner-name">IWC</span>
+      <span class="partner-name">UPTIMISE</span>
+    </div>
+  </div>
+</div>
+
+<section id="equipe">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="section-eyebrow">05 — Équipes terrain</span>
+      <h2>Deux équipes autonomes, un chargé de travaux.</h2>
+      <p>Intervention en parallèle ou en rotation selon les contraintes d'exploitation, avec suivi HSE, qualité et délais coordonné en continu.</p>
+    </div>
+    <div class="org reveal">
+      <div class="org-node lead">Chargé de travaux</div>
+      <div class="org-connector"></div>
+      <div class="org-branches">
+        <div class="org-team">
+          <div class="org-node">Équipe 01</div>
+          <div class="org-crew">
+            <div class="org-node">Soudeur</div>
+            <div class="org-node">Soudeur</div>
+            <div class="org-node">Meuleur</div>
+          </div>
+        </div>
+        <div class="org-team">
+          <div class="org-node">Équipe 02</div>
+          <div class="org-crew">
+            <div class="org-node">Soudeur</div>
+            <div class="org-node">Soudeur</div>
+            <div class="org-node">Meuleur</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact-section">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <span class="section-eyebrow">06 — Demande d'intervention</span>
+        <h3 style="font-family:'Big Shoulders Display',sans-serif;text-transform:uppercase;font-size:32px;color:var(--white);margin-bottom:16px;">Décrivez le défaut, nous préparons l'intervention.</h3>
+        <p>Un chargé de travaux revient vers vous avec un diagnostic et un planning d'exécution en jours calendaires, adapté au linéaire à traiter et à vos fenêtres d'exploitation.</p>
+        <div class="info-line">
+          <div><b>Réseaux couverts</b>Rails ferroviaires, voies de tramway, appareils de voie</div>
+        </div>
+        <div class="info-line">
+          <div><b>Zone d'intervention</b>Sur site, y compris interventions nocturnes en milieu urbain</div>
+        </div>
+        <div class="compliance-badge">✓ Conforme aux exigences SETRAM</div>
+      </div>
+      <form class="contact-form reveal" onsubmit="event.preventDefault();">
+        <div class="field-row">
+          <div class="field">
+            <label>Type d'infrastructure</label>
+            <select><option>Voie ferroviaire</option><option>Voie de tramway</option><option>Appareil de voie</option></select>
+          </div>
+          <div class="field">
+            <label>Type de défaut</label>
+            <select><option>Fissure / crique</option><option>Usure de profil</option><option>Défaut de lame d'aiguille</option><option>Autre</option></select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Urgence</label>
+          <div class="urgency-toggle">
+            <div class="urgency-opt">Planifiée</div>
+            <div class="urgency-opt active">Sous 7 jours</div>
+            <div class="urgency-opt">Critique</div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Localisation du site</label>
+          <input type="text" placeholder="Ville, ligne, point kilométrique">
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea placeholder="Décrivez le défaut observé, le linéaire concerné, les contraintes d'accès..."></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Contact</label>
+            <input type="text" placeholder="Nom et fonction">
+          </div>
+          <div class="field">
+            <label>Téléphone / e-mail</label>
+            <input type="text" placeholder="Coordonnées">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-top:8px;">Envoyer la demande →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span class="mono">EURL RENOV-TECH SURFACE — TRAVAUX FERROVIAIRES &amp; TRAMWAY</span>
+    <span class="mono">© 2026 — DISPOSITIF NESDA</span>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  document.querySelectorAll('.urgency-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('.urgency-opt').forEach(o => o.classList.remove('active'));
+      opt.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
